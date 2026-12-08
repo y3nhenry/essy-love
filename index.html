@@ -459,4 +459,76 @@ Made by Henry · With a little honesty
 
 <script>
 const pages=[...document.querySelectorAll('.page')];
-co
+
+const dots = [...document.querySelectorAll('.dot')];
+
+let currentPage = 0;
+
+// Navigate to a particular page
+function go(index) {
+    if (index < 0 || index >= pages.length) return;
+
+    currentPage = index;
+
+    // Hide all pages and show the selected page
+    pages.forEach((page, i) => {
+        page.classList.toggle('active', i === currentPage);
+    });
+
+    // Update navigation dots
+    dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentPage);
+    });
+
+    // Start the selected page from the top
+    pages[currentPage].scrollTop = 0;
+}
+
+// Move to the next page
+function next() {
+    if (currentPage < pages.length - 1) {
+        go(currentPage + 1);
+    }
+}
+
+// Move to the previous page
+function previous() {
+    if (currentPage > 0) {
+        go(currentPage - 1);
+    }
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'ArrowRight') next();
+    if (event.key === 'ArrowLeft') previous();
+});
+
+// Falling rose petals
+function createPetal() {
+    const petal = document.createElement('div');
+
+    petal.className = 'petal';
+
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.animationDuration = (6 + Math.random() * 7) + 's';
+    petal.style.opacity = (0.2 + Math.random() * 0.4);
+    petal.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => {
+        petal.remove();
+    }, 14000);
+}
+
+// Create petals occasionally
+setInterval(createPetal, 900);
+
+// Make sure the first page is active
+go(0);
+
+</script>
+
+</body>
+</html>
